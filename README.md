@@ -105,3 +105,106 @@ No backend API or database integration is required for this task. Product and pr
 
 - Official company ABN
 - Official contact
+
+---
+
+## Week 1: Setup and Authentication
+
+### Frontend
+
+- React workspace using Vite 5.2
+- Public Website
+- User Panel
+- Web Admin Panel
+- Shared UI Components
+- Responsive Header and Footer
+- Button, Input and Modal components
+- Tailwind CSS, Axios and Zustand
+
+### Backend
+
+- Express.js server setup
+- MongoDB connection using Mongoose
+- CORS configuration
+- Rate limiter (100 requests per 15 minutes)
+- User model with user and admin roles
+- User registration and login
+- Password hashing using bcryptjs
+- JWT token generation
+- API health check
+- Input validation and error handling
+
+### Backend Folder Structure
+
+```text
+backend/
+├── config/
+│   └── db.js
+├── controllers/
+│   └── authController.js
+├── middleware/
+│   └── rateLimiter.js
+├── models/
+│   └── User.js
+├── routes/
+│   └── authRoutes.js
+├── .env.example
+├── package.json
+├── package-lock.json
+└── server.js
+```
+
+### Backend Installation
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file using `.env.example`.
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/airvault
+JWT_SECRET=your_jwt_secret_here
+```
+
+Replace the placeholder with a securely generated secret.
+Ensure MongoDB is running locally.
+
+### Run Backend
+
+```bash
+npm run dev
+```
+
+Server URL: http://localhost:5000
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/health | Server health check |
+| POST | /api/auth/register | Register user |
+| POST | /api/auth/login | Login user |
+
+### Testing Results
+
+- MongoDB Connection: Passed
+- User Registration: Passed
+- User Login: Passed
+- Duplicate User Validation: Passed
+- Invalid Password Validation: Passed
+- Password Hashing: Verified
+- JWT Token Generation: Passed
+- CORS (Port 5173): Passed
+- Rate Limiter: Passed
+- Health Check: Passed
+- Backend npm Audit: 0 known vulnerabilities
+
+### Implementation Status
+
+Week 1 setup and authentication backend completed.
+
+Frontend authentication integration and protected API
+routes are not included in this implementation.
